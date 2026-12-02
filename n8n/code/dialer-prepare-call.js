@@ -15,11 +15,11 @@ const c = $json;
 const name = String(c.name || '').trim();
 const firstName = name.split(/\s+/)[0] || '';
 
-// Fjalia e parë. {{emri}} është opsional: pa emër, përshëndet pa emër.
-// TODO: zëvendësohet me fjalinë nga prompt-i i Cold Calls.
-const FIRST = firstName
-  ? `Mirëdita ${firstName}, ju kontaktojmë nga I-EN-DI Properties.`
-  : `Mirëdita, ju kontaktojmë nga I-EN-DI Properties.`;
+// Fjalia e parë: prezantimi, njoftimi për regjistrimin dhe pyetja e parë (Q1).
+// {{emri}} është opsional: pa emër, përshëndet pa emër.
+const REST = 'ju kontaktojmë nga I-EN-DI Properties, kompani që merret me shitjen e pronave në Dubai. '
+  + 'Ju njoftojmë se biseda regjistrohet. A do të ishit të interesuar për blerjen e një prone në Dubai?';
+const FIRST = firstName ? `Mirëdita ${firstName}, ${REST}` : `Mirëdita, ${REST}`;
 
 const fmt = (o) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, hour12: false, ...o }).format(new Date());
 const localTime = `${fmt({ weekday: 'long' })} ${fmt({ year: 'numeric', month: '2-digit', day: '2-digit' })} ${fmt({ hour: '2-digit', minute: '2-digit' })}`;
